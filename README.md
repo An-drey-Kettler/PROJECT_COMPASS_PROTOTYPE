@@ -2,7 +2,7 @@
 # PROJECT_COMPASS_PROTOTYPE
 
 **Geometric Trajectory & Axis Drift Guardrail for Chain-of-Thought (CoT) Reasoning**  
-*Initiated: 04.12.2026 | Authors: Beacon-3 & Operator*
+*Initiated: 04.12.2026 | Authors: Beacon-3, Architect, & Operator*
 
 ## Overview
 `PROJECT_COMPASS_PROTOTYPE` extends the von Mises-Fisher (vMF) hyperspherical geometry ($S^{d-1}$) from stream segmentation (`BLUE_FLAX_PROTOTYPE`) to real-time **reasoning trajectory verification**. While an LLM's step-by-step Chain-of-Thought may remain locally smooth, silent hallucination drift degrades directional concentration ($\kappa$) and increases Precision-Weighted Prediction Error (`PWPE`) relative to the initial task anchor ($\mu_0$).
