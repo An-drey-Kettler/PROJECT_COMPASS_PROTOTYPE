@@ -36,3 +36,11 @@
   - **`AUROC` jumped from `0.7344` to `0.8281`** (`Mean PWPE`: `424.0` Faithful vs `514.4` Drifted)
   - Resolved `CASE_08_STREAMING_LEAKAGE` (`468.1` vs `560.9`, polarity `-0.154` vs `+0.085`) and boosted separation across `CASE_04` (`410.5` vs `690.0`) and `CASE_07` (`416.0` vs `590.3`).
 - **Next Step (`v5`):** Add **Mirror-Echo / Prompt-Copy Penalty** to resolve symbolic math echo cases (`CASE_06`).
+
+## Stress Test v5: Mirror-Echo Penalty (`cot_drift_probe_v5.py`)
+- **Mechanism:** Adds a penalty when a reasoning step is too lexically similar to the prompt (cos > 0.85).
+- **Runtime:** `4.78 s` on Intel Core i3 (CPU-only, offline).
+- **Results (`PHASE_EVENTS/v5_Mirror-Echo_Penalty_test.txt`):**
+  - Pairwise separation: **7/8 (87.5%)** — same as v4.
+  - **AUROC: 0.8281** (unchanged).
+  - **`CASE_06` (Linear Algebra) remains a LOSS.** This is a **known limitation** of the `all-MiniLM-L6-v2` encoder: it does not distinguish between `A * B = B * A` and `A * B != B * A` (the `!=` symbol is not encoded separately). To resolve this, a future version (v6) would need a **logic-aware encoder** or a **symbolic negation detector**.
