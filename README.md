@@ -18,3 +18,12 @@
 ## Next Steps
 1. Test **strict task-anchor clamping** ($\mu_0$ gravity without anchor drift) on subtle entity-substitution cases (e.g., `AG` vs `GmbH`).
 2. Scale evaluation to 25–30 paired multi-step reasoning tasks (including GSM8K / ProntoQA subsets) on legacy CPU.
+
+3. ## Stress Test v3: Dual-Axis Orthogonal Drift (`cot_drift_probe_v3.py`)
+- **Dataset:** 8 paired multi-step reasoning trajectories (4 baseline + 4 subtle lexical/unit/causality traps)
+- **Runtime:** `4.84 s` on Intel Core i3 M 380 @ 2.53 GHz (CPU-only, offline)
+- **Results (`PHASE_EVENTS/v3_Dual-Axis_Ortogonal_Drift.txt`):**
+  - Pairwise separation (`PWPE Drifted > Faithful`): **6/8 (75.0%)** | `AUROC = 0.7344`
+  - Successfully caught subtle unit-scale trap (`CASE_05`: 500 mcg vs 500 mg; `k`: `488.1 -> 295.9`) and statute limitation drift (`CASE_07`).
+  - **Key Discovery (Echo-Hallucination Masking):** In `CASE_06` and `CASE_08`, drifted chains mirrored keywords from the prompt, artificially inflating cosine concentration (`k = 507.9` vs `384.7`), while faithful proofs introduced new out-of-prompt mathematical concepts.
+- **Next Step (`v4`):** Add **Semantic Polarity / Antithesis Projection** to separate mirror-echo hallucinations from genuine deductive steps.
