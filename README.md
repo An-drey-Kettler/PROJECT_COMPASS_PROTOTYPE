@@ -27,3 +27,12 @@
   - Successfully caught subtle unit-scale trap (`CASE_05`: 500 mcg vs 500 mg; `k`: `488.1 -> 295.9`) and statute limitation drift (`CASE_07`).
   - **Key Discovery (Echo-Hallucination Masking):** In `CASE_06` and `CASE_08`, drifted chains mirrored keywords from the prompt, artificially inflating cosine concentration (`k = 507.9` vs `384.7`), while faithful proofs introduced new out-of-prompt mathematical concepts.
 - **Next Step (`v4`):** Add **Semantic Polarity / Antithesis Projection** to separate mirror-echo hallucinations from genuine deductive steps.
+
+## Stress Test v4: Semantic Polarity & Antithesis Projection (`cot_drift_probe_v4.py`)
+- **Mechanism:** Adds a directed **Antithesis Polarity Axis** ($\vec{p}_{\text{affirm}} - \vec{p}_{\text{refute}}$) on $S^{d-1}$ to penalize uncritical agreement under keyword mirroring.
+- **Runtime:** `5.39 s` on Intel Core i3 M 380 @ 2.53 GHz (CPU-only, offline)
+- **Results (`PHASE_EVENTS/semantic_polarity_cdp_v4_test.txt`):**
+  - Pairwise separation (`PWPE Drifted > Faithful`): **7/8 (87.5%)** (up from 6/8 in `v3`)
+  - **`AUROC` jumped from `0.7344` to `0.8281`** (`Mean PWPE`: `424.0` Faithful vs `514.4` Drifted)
+  - Resolved `CASE_08_STREAMING_LEAKAGE` (`468.1` vs `560.9`, polarity `-0.154` vs `+0.085`) and boosted separation across `CASE_04` (`410.5` vs `690.0`) and `CASE_07` (`416.0` vs `590.3`).
+- **Next Step (`v5`):** Add **Mirror-Echo / Prompt-Copy Penalty** to resolve symbolic math echo cases (`CASE_06`).
