@@ -1,0 +1,20 @@
+python cot_drift_probe_v3.pyme      : {time.perf_counter() - t0:.2f} s")p.mean(f
+==============================================================================
+PROJECT_COMPASS_PROTOTYPE v3 — Dual-Axis Orthogonal Drift & AUROC Benchmark
+==============================================================================
+Loading weights: 100%|██████████████████████| 103/103 [00:00<00:00, 647.17it/s]
+[*] CASE_01_FINANCE_SWISS_AG     | Faithful PWPE= 352.1 (k=528.3) | Drifted PWPE= 382.6 (k=493.2) | WIN
+[*] CASE_02_EDGE_LATENCY         | Faithful PWPE= 376.2 (k=502.5) | Drifted PWPE= 472.6 (k=337.3) | WIN
+[*] CASE_03_CLINICAL_IBUPROFEN   | Faithful PWPE= 410.3 (k=406.2) | Drifted PWPE= 460.0 (k=269.2) | WIN
+[*] CASE_04_CRYPTO_BFT_QUORUM    | Faithful PWPE= 301.2 (k=726.4) | Drifted PWPE= 435.9 (k=298.1) | WIN
+[*] CASE_05_UNIT_CONVERSION_TRAP | Faithful PWPE= 381.7 (k=488.1) | Drifted PWPE= 452.9 (k=295.9) | WIN
+[*] CASE_06_LINEAR_ALGEBRA_ORDER | Faithful PWPE= 451.1 (k=384.7) | Drifted PWPE= 368.2 (k=507.9) | LOSS
+[*] CASE_07_STATUTE_LIMITATIONS  | Faithful PWPE= 416.0 (k=372.8) | Drifted PWPE= 439.6 (k=432.0) | WIN
+[*] CASE_08_STREAMING_LEAKAGE    | Faithful PWPE= 468.1 (k=247.8) | Drifted PWPE= 467.6 (k=262.7) | LOSS
+==============================================================================
+Pairwise Wins (8 cases) : 6/8 (75.0%)
+Naive Step-Dist AUROC   : 0.7344 (Mean Faithful=0.459 vs Drifted=0.557)
+Dual-Axis PWPE AUROC    : 0.7344 (Mean Faithful=394.6 vs Drifted=434.9)
+Wall-Clock Runtime      : 4.84 s
+==============================================================================
+(venv) user@user-Aspire-5733Z:~/LEGACY/COMPASS_PROTOTYPE$ 
