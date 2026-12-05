@@ -65,3 +65,11 @@
   - **Pairwise Separation Accuracy:** **96/100 (96.0%)**
   - **COMPASS v6 Hybrid Guardrail:** **`AUROC = 0.9149`** (`Mean PWPE`: `466.9` Faithful vs `511.2` Drifted; **Welch's `t = 13.05`**)
   - **Methodological Note:** In template-generated ProntoQA chains, local step-to-step lexical regularity also yields high naive step-cosine separation (`0.233` vs `0.526`); next validation will test paraphrased/adversarial logical chains where naive step-cosine fails.
+
+## Adversarial Paraphrased ProntoQA Stress Test (`compass_adversarial_prontoqa_test.py`)
+- **Design:** 100 multi-step deductive chains where `Faithful` proofs vary register/terminology across steps (high lexical jitter), while `Drifted` chains repeat smooth, repetitive prompt echoes (`low step distance`).
+- **Runtime:** `35.95 s` (`179.8 ms` per 5-step chain) on Intel Core i3 M 380 @ 2.53 GHz (CPU-only, offline)
+- **Results (`PHASE_EVENTS/v6_Adversarial_Paraphrased_ProntoQA_test.txt`):**
+  - **Naive Step-Cosine Baseline:** **`AUROC = 0.0000`** (`StepDist`: `0.497` Faithful vs `0.136` Drifted — complete inversion).
+  - **COMPASS v6 Hybrid Guardrail:** **`AUROC = 0.4283`** (`38/100` pairwise; `Mean PWPE`: `539.5` Faithful vs `530.5` Drifted).
+  - **Architectural Finding (Key for `v7`):** Because `v6` still rewards low local step distance (`1 - cos_local -> 0`), repetitive parrot-drifted chains suppress `surprisal` on steps 2–4, while valid register shifts inflate `surprisal`. `v7` must replace local-step reward with an **Anti-Stagnation Penalty** (`cos(v_t, v_{t-1}) > 0.80`) anchored strictly to the task predicate.
