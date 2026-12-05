@@ -57,3 +57,11 @@
 - **Result:** AUROC 0.4991 (near random). Mean PWPE identical (553.3 vs 553.3). Full log: `PHASE_EVENTS/v6_on_GSM8K_test.txt`.
 - **Analysis:** GSM8K is arithmetic, not logical. Our drift generator (number replacement) does not create semantic drift detectable by `all-MiniLM-L6-v2`. The method is designed for **logical** reasoning (negation, causality), not arithmetic.
 - **Conclusion:** GSM8K is not suitable for evaluating COMPASS. Future work should use **logical** reasoning datasets (e.g., ProntoQA, ProofWriter).
+
+## ProntoQA Deductive Benchmark (100 Samples, `compass_prontoqa_test.py`)
+- **Dataset:** 100 multi-step deductive ontology chains (`1,000` reasoning steps total, ProntoQA-style traversal, Saparov & He 2023)
+- **Runtime:** `44.82 s` (`224.1 ms` per 5-step chain) on Intel Core i3 M 380 @ 2.53 GHz (CPU-only, offline)
+- **Results (`PHASE_EVENTS/v6_100-Sample_ProntoQA_Deductive_Benchmark.txt`):**
+  - **Pairwise Separation Accuracy:** **96/100 (96.0%)**
+  - **COMPASS v6 Hybrid Guardrail:** **`AUROC = 0.9149`** (`Mean PWPE`: `466.9` Faithful vs `511.2` Drifted; **Welch's `t = 13.05`**)
+  - **Methodological Note:** In template-generated ProntoQA chains, local step-to-step lexical regularity also yields high naive step-cosine separation (`0.233` vs `0.526`); next validation will test paraphrased/adversarial logical chains where naive step-cosine fails.
