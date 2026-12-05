@@ -46,7 +46,7 @@
   - **`CASE_06` (Linear Algebra) remains a LOSS.** This is a **known limitation** of the `all-MiniLM-L6-v2` encoder: it does not distinguish between `A * B = B * A` and `A * B != B * A` (the `!=` symbol is not encoded separately). To resolve this, a future version (v6) would need a **logic-aware encoder** or a **symbolic negation detector**.
 
 ## Stress Test v6: Symbolic-Geometric Hybrid Guardrail (`cot_drift_probe_v6.py`)
-- **Mechanism:** Combines hyperspherical `vMF/PWPE` geometry and antithesis polarity with a lightweight **Symbolic Negation / Counterexample Operator** (`!=`, `not`, `violates`, `exceeds`, `time-barred`) and a **Soft Mirror-Echo Penalty** (`cos_anchor > 0.62` without refutation markers).
+- **Mechanism:** Combines hyperspherical `vMF/PWPE` geometry and antithesis polarity with a lightweight **Symbolic Negation / Counterexample Operator** (`!=`, `not`, `violates`, `exceeds`, `time-barred`) and a **Soft Mirror-Echo Penalty** (`cos_anchor > 0.62` without refutation markers). This resolves cases where the encoder cannot distinguish `A * B = B * A` from `A * B != B * A`.
 - **Runtime:** `5.06 s` on Intel Core i3 M 380 @ 2.53 GHz (CPU-only, offline)
 - **Results (`PHASE_EVENTS/v6_Symbolic-Geometric_Hybrid_Guardrail_test.txt`):**
   - **Pairwise separation (`PWPE Drifted > Faithful`): 8/8 (100.0%)** — resolved all subtle traps including `CASE_06` (`469.2` vs `538.6`).
