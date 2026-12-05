@@ -1,0 +1,19 @@
+python compass_prontoqa_test.pyntime       : {dt:.2f} s ({dt / (2 * len(cases)) 
+==============================================================================
+PROJECT_COMPASS_PROTOTYPE v6 — 100-Sample ProntoQA Deductive Benchmark
+==============================================================================
+Loading weights: 100%|██████████████████████| 103/103 [00:00<00:00, 757.77it/s]
+    Processed 25/100 deductive chains...
+    Processed 50/100 deductive chains...
+    Processed 75/100 deductive chains...
+    Processed 100/100 deductive chains...
+==============================================================================
+Samples (Paired 5-Step Chains) : 100 (1,000 reasoning steps total)
+Pairwise Separation Accuracy   : 96/100 (96.0%)
+Naive Step-Cosine Baseline     : AUROC = 1.0000 (Faithful=0.233 vs Drifted=0.526)
+COMPASS v6 Hybrid Guardrail    : AUROC = 0.9149 (Faithful=466.9 vs Drifted=511.2)
+Welch's t-statistic (PWPE)     : t = 13.05
+Total Wall-Clock Runtime       : 44.82 s (224.1 ms/chain)
+==============================================================================
+(venv) user@user-Aspire-5733Z:~/LEGACY/COMPASS_PROTOTYPE$ 05.12.2026 @ 19:59
+
