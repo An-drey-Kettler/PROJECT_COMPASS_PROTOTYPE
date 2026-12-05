@@ -1,0 +1,18 @@
+python compass_adversarial_prontoqa_test.py: {dt:.2f} s ({dt / (2 * len(cases)) 
+==============================================================================
+PROJECT_COMPASS_PROTOTYPE v6 — Adversarial Paraphrased ProntoQA (n=100)
+==============================================================================
+Loading weights: 100%|█████████████████████| 103/103 [00:00<00:00, 2453.67it/s]
+    Processed 25/100 adversarial chains...
+    Processed 50/100 adversarial chains...
+    Processed 75/100 adversarial chains...
+    Processed 100/100 adversarial chains...
+==============================================================================
+Samples (Adversarial Chains)   : 100 (1,000 reasoning steps total)
+Pairwise Separation Accuracy   : 38/100 (38.0%)
+Naive Step-Cosine Baseline     : AUROC = 0.0000 (Faithful=0.497 vs Drifted=0.136)
+COMPASS v6 Hybrid Guardrail    : AUROC = 0.4283 (Faithful=539.5 vs Drifted=530.5)
+Welch's t-statistic (PWPE)     : t = -1.97
+Total Wall-Clock Runtime       : 35.95 s (179.8 ms/chain)
+==============================================================================
+(venv) user@user-Aspire-5733Z:~/LEGACY/COMPASS_PROTOTYPE$ 05.12.2026 @ 20:44
