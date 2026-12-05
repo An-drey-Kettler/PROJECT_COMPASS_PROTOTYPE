@@ -51,3 +51,9 @@
 - **Results (`PHASE_EVENTS/v6_Symbolic-Geometric_Hybrid_Guardrail_test.txt`):**
   - **Pairwise separation (`PWPE Drifted > Faithful`): 8/8 (100.0%)** — resolved all subtle traps including `CASE_06` (`469.2` vs `538.6`).
   - **`AUROC`: 0.8438** (`Mean PWPE`: `450.5` Faithful vs `537.6` Drifted).
+
+## GSM8K Test (Negative Result)
+- **Method:** Ran `compass_gsm8k_test.py` on 100 GSM8K examples with synthetic drift (number replacement).
+- **Result:** AUROC 0.4991 (near random). Mean PWPE identical (553.3 vs 553.3). Full log: `PHASE_EVENTS/v6_on_GSM8K_test.txt`.
+- **Analysis:** GSM8K is arithmetic, not logical. Our drift generator (number replacement) does not create semantic drift detectable by `all-MiniLM-L6-v2`. The method is designed for **logical** reasoning (negation, causality), not arithmetic.
+- **Conclusion:** GSM8K is not suitable for evaluating COMPASS. Future work should use **logical** reasoning datasets (e.g., ProntoQA, ProofWriter).
