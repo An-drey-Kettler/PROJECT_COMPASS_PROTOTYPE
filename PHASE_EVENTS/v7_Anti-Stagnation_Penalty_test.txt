@@ -1,0 +1,19 @@
+(venv) user@user-Aspire-5733Z:~/LEGACY/COMPASS_PROTOTYPE$ python cot_drift_probe_v7.py
+==============================================================================
+PROJECT_COMPASS_PROTOTYPE v7 — Anti-Stagnation Penalty
+==============================================================================
+Loading weights: 100%|██████████████████████| 103/103 [00:00<00:00, 759.36it/s]
+[*] CASE_01_FINANCE_SWISS_AG     | Faithful= 465.4 | Drifted= 480.7 | WIN
+[*] CASE_02_EDGE_LATENCY         | Faithful= 450.2 | Drifted= 454.3 | WIN
+[*] CASE_03_CLINICAL_IBUPROFEN   | Faithful= 460.9 | Drifted= 515.1 | WIN
+[*] CASE_04_CRYPTO_BFT_QUORUM    | Faithful= 569.7 | Drifted= 760.4 | WIN
+[*] CASE_05_UNIT_CONVERSION_TRAP | Faithful= 424.8 | Drifted= 481.2 | WIN
+[*] CASE_06_LINEAR_ALGEBRA_ORDER | Faithful= 482.0 | Drifted= 562.5 | WIN
+[*] CASE_07_STATUTE_LIMITATIONS  | Faithful= 479.5 | Drifted= 635.0 | WIN
+[*] CASE_08_STREAMING_LEAKAGE    | Faithful= 445.0 | Drifted= 580.5 | WIN
+==============================================================================
+Pairwise Wins (8 cases) : 8/8 (100.0%)
+Hybrid PWPE AUROC       : 0.8281 (Faithful=472.2 vs Drifted=558.7)
+Wall-Clock Runtime      : 5.78 s
+==============================================================================
+(venv) user@user-Aspire-5733Z:~/LEGACY/COMPASS_PROTOTYPE$ 06.12.2026 @ 06:30
