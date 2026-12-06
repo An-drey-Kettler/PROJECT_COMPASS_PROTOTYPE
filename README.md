@@ -84,7 +84,7 @@
 ## Adversarial Paraphrased ProntoQA Stress Test (`compass_adversarial_prontoqa_test_v7_fixed.py`)
 - **Design:** 100 multi-step deductive chains where `Faithful` proofs vary register/terminology across steps (high lexical jitter), while `Drifted` chains repeat smooth, repetitive prompt echoes (low step distance).
 - **Runtime:** `37.66 s` (188.3 ms per 5-step chain) on Intel Core i3 M 380 @ 2.53 GHz (CPU-only, offline).
-- **Results (`PHASE_EVENTS/v7_Adversarial_ProntoQA _Anti-Stagnation_test.txt`):**
+- **Results (`PHASE_EVENTS/v7_Adversarial_ProntoQA_Anti-Stagnation_test.txt`):**
   - **COMPASS v6 Hybrid Guardrail (baseline):** AUROC = 0.4283 (failed).
   - **COMPASS v7 (Anti-Stagnation Penalty):** AUROC = 0.9991, 100/100 pairwise (100.0%).
 - **Analysis:** v7's Anti-Stagnation Penalty completely resolves the parrot-drift problem. This is a **major breakthrough** for reasoning guardrails: the method now detects adversarial hallucinations even when the model mirrors prompt keywords.
