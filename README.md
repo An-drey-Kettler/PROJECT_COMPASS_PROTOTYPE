@@ -92,7 +92,7 @@
 
 ## Internal Audit (26.12.2026)
 COMPASS v7 internal audit (10 questions; by analogy with BLUE_FLAX review) is complete.
-- Codes (v7, post-review): `cot_drift_probe_v7.py`, `compass_adversarial_prontoqa_test_v7_fixed.py`
+- Codes (v7, post-review): `mod_cot_drift_probe_v7.py`, `mod_compass_adversarial_prontoqa_test_v7_fixed.py` (originals: `cot_drift_probe_v7.py`, `compass_adversarial_prontoqa_test_v7_fixed.py`)
 - Audit report: `PHASE_EVENTS/BENCHMARKS/COMPASS_AUDIT_REPORT.txt`
 - Three attempts (01–03): `PHASE_EVENTS/BENCHMARKS/0{1,2,3}_modified_*.txt`
 - Final numbers (03): 8/8, AUROC 0.8281, AUPRC 0.8471; 100/100, AUROC 0.9991, AUPRC 0.9991.
