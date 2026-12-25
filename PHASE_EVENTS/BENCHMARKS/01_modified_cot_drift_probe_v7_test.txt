@@ -1,0 +1,22 @@
+(venv) user@user-Aspire-5733Z:~/LEGACY/COMPASS_PROTOTYPE$ python cot_drift_probe_v7.py
+==============================================================================
+PROJECT_COMPASS_PROTOTYPE v7 — Anti-Stagnation Penalty
+Git commit: n/a (workspace not under git) | sentence-transformers: 6.3.0 | upstream: github.com/An-drey-Kettler/PROJECT_COMPASS_PROTOTYPE
+==============================================================================
+Loading weights: 100%|██████████████████████| 103/103 [00:00<00:00, 643.84it/s]
+[*] CASE_01_FINANCE_SWISS_AG     | Faithful= 647.0 | Drifted= 574.9 | LOSS
+[*] CASE_02_EDGE_LATENCY         | Faithful= 531.5 | Drifted= 454.3 | LOSS
+[*] CASE_03_CLINICAL_IBUPROFEN   | Faithful= 507.0 | Drifted= 543.4 | WIN
+[*] CASE_04_CRYPTO_BFT_QUORUM    | Faithful= 755.1 | Drifted= 845.5 | WIN
+[*] CASE_05_UNIT_CONVERSION_TRAP | Faithful= 500.5 | Drifted= 518.6 | WIN
+[*] CASE_06_LINEAR_ALGEBRA_ORDER | Faithful= 489.6 | Drifted= 655.9 | WIN
+[*] CASE_07_STATUTE_LIMITATIONS  | Faithful= 565.7 | Drifted= 654.8 | WIN
+[*] CASE_08_STREAMING_LEAKAGE    | Faithful= 484.5 | Drifted= 606.0 | WIN
+==============================================================================
+Pairwise Wins (8 cases) : 6/8 (75.0%)
+Hybrid PWPE AUROC       : 0.6719 (Faithful=560.1 vs Drifted=606.7)
+Hybrid PWPE AUPRC       : 0.7001
+Wall-Clock Runtime      : 5.59 s
+==============================================================================
+(venv) user@user-Aspire-5733Z:~/LEGACY/COMPASS_PROTOTYPE$ 25.12.2026 @ 15:43 by
+Architect & Kettler
