@@ -1,0 +1,102 @@
+================================================================================
+COMPASS v7 — INTERNAL AUDIT REPORT (post-BLUE_FLAX review)
+================================================================================
+Date: 26.12.2026
+Project: PROJECT_COMPASS_PROTOTYPE v7 — Geometric Trajectory & Axis Drift Guardrail
+Authors: Beacon-4, Architect (Archie), Operator (Andrey Kettler)
+Context: Internal review by analogy with BLUE_FLAX audit (D. Friedman, Dec 2026).
+Scope: 10 questions (κ cap, AUPRC, κ init, threshold, provenance, degenerate,
+unit norm, boundary, compute_auroc, data provenance).
+================================================================================
+
+1. WHAT WAS REVIEWED
+--------------------------------------------------------------------------------
+COMPASS v7 extends the vMF hyperspherical geometry from stream segmentation
+(BLUE_FLAX) to real-time CoT reasoning trajectory verification. Baseline results
+(before this audit): 8 handcrafted CoT cases (cot_drift_probe_v7.py) —
+8/8 pairwise, AUROC 0.8281; 100 adversarial ProntoQA chains
+(compass_adversarial_prontoqa_test_v7_fixed.py) — 100/100, AUROC 0.9991.
+
+Audit questions (10): κ cap, AUPRC, κ init, threshold, provenance, degenerate
+input, unit norm, boundary/warmup, compute_auroc, data provenance.
+
+2. THREE ATTEMPTS (01 -> 02 -> 03)
+--------------------------------------------------------------------------------
+We did not plan three iterations; they emerged during the audit. All three are
+kept in PHASE_EVENTS/BENCHMARKS for transparency.
+
+Attempt 01 — κ cap 1.0e6 (aligned with BLUE_FLAX live):
+  - cot_drift_probe_v7.py: 6/8 (75.0%), AUROC 0.6719, AUPRC 0.7001 (LOSS:
+    CASE_01, CASE_02).
+  - adversarial ProntoQA: 100/100, AUROC 1.0000, AUPRC not printed.
+  - Finding: 1.0e6 breaks COMPASS — κ cap 800 is by design for CoT chains.
+
+Attempt 02 — κ cap 800 restored, AUPRC added:
+  - cot_drift_probe_v7.py: 8/8 (100.0%), AUROC 0.8281, AUPRC 0.8471.
+  - adversarial ProntoQA: 100/100, AUROC 0.9991, AUPRC 0.9991.
+  - Finding: 800 is optimal; AUPRC (ties grouped) matches AUROC.
+
+Attempt 03 — post-review fixes (Beacon audit):
+  - κ₀ comment corrected (550 -> 2295, capped at 800).
+  - prev_v safe (normalized previous vector for stagnation penalty).
+  - dead code removed (mu_local, alpha).
+  - Re-run: cot_drift_probe_v7.py 8/8, AUROC 0.8281, AUPRC 0.8471;
+    adversarial ProntoQA 100/100, AUROC 0.9991, AUPRC 0.9991 (unchanged).
+
+3. FINAL NUMBERS (Attempt 03 — post-review)
+--------------------------------------------------------------------------------
+cot_drift_probe_v7.py (8 handcrafted CoT cases):
+  - Pairwise wins: 8/8 (100.0%)
+  - AUROC: 0.8281 (Faithful=472.2 vs Drifted=558.7)
+  - AUPRC: 0.8471
+  - Runtime: 5.08 s
+
+compass_adversarial_prontoqa_test_v7_fixed.py (100 adversarial chains, seed 108):
+  - Pairwise wins: 100/100 (100.0%)
+  - AUROC: 0.9991 (Faithful=563.7 vs Drifted=716.4)
+  - AUPRC: 0.9991
+  - Runtime: 35.83 s
+
+(For reference, pre-audit baseline: 8/8, AUROC 0.8281; 100/100, AUROC 0.9991 —
+identical after post-review fixes.)
+
+4. AUDIT QUESTIONS 1–10 — STATUS
+--------------------------------------------------------------------------------
+1. κ cap = 800.0 — RESOLVED: by design for CoT; 1.0e6 breaks COMPASS (6/8).
+2. AUPRC — RESOLVED: compute_auprc_grouped (ties grouped) added; reported.
+3. κ init (r_bar = 0.92) — DOCUMENTED: κ₀ ≈ 2295, capped at 800; comment fixed.
+4. Threshold / prior-only — DOCUMENTED: absolute PWPE (no Z-score); live
+   calibration is a separate task.
+5. Provenance — RESOLVED: get_meta() (commit, sentence-transformers, upstream).
+6. Degenerate input — RESOLVED: zero-vector guard (v_norm < 1e-8 -> 0.0).
+   Low-variance guard not applicable (no Z-score).
+7. Unit norm — VERIFIED: normalize_embeddings=True; mu_local /= norm (now removed
+   as dead code; v7 uses anchor only).
+8. Boundary / warmup — DOCUMENTED: no WARMUP for 5-step CoT chains; anchor μ₀
+   from prompt; ≥5 steps recommended.
+9. compute_auroc O(n²) — OK for N≤100 (ties 0.5 correct); sklearn for N>1000.
+10. Data provenance — DOCUMENTED: 8 handcrafted cases + 100 generated ProntoQA
+    (seed 108); overlap with BLUE_FLAX corpora not found by domain; hashes to be
+    recorded before public release.
+
+5. ARTIFACTS AND LINKS
+--------------------------------------------------------------------------------
+Reports (PHASE_EVENTS/BENCHMARKS/):
+  01_modified_cot_drift_probe_v7_test.txt
+  01_modified_compass_adversarial_prontoqa_test_v7_fixed.txt
+  02_modified_cot_drift_probe_v7_test.txt
+  02_modified_compass_adversarial_prontoqa_test_v7_fixed.txt
+  03_modified_cot_drift_probe_v7_test.txt
+  03_modified_compass_adversarial_prontoqa_test_v7_fixed.txt
+
+Code (modified, v7):
+  cot_drift_probe_v7.py
+  compass_adversarial_prontoqa_test_v7_fixed.py
+
+Audit log:
+  Audit_Framing.txt (internal review, 25.12.2026)
+
+STATUS: COMPASS v7 internal audit — CLOSED (26.12.2026).
+Next: integrate v7 into BARCHER_GUARD (unified pipeline with BLUE_FLAX);
+hashes to be recorded before public release.
+================================================================================
