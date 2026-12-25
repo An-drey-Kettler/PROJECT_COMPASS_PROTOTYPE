@@ -89,8 +89,6 @@
   - **COMPASS v7 (Anti-Stagnation Penalty):** AUROC = 0.9991, 100/100 pairwise (100.0%).
 - **Analysis:** v7's Anti-Stagnation Penalty completely resolves the parrot-drift problem. This is a **major breakthrough** for reasoning guardrails: the method now detects adversarial hallucinations even when the model mirrors prompt keywords.
 - **Next Steps:** Integrate v7 into `BARCHER_GUARD` (unified pipeline with BLUE_FLAX) and scale to other logical datasets.
-## Unified Guard
-The v7 Anti-Stagnation Guardrail is integrated into **BARCHER_GUARD** (dual-circuit edge guardrail, 0.303 ms math overhead, 935.6 MB peak RAM). See [BARCHER_GUARD](https://github.com/An-drey-Kettler/BARCHER_GUARD), DOI: 10.5281/zenodo.24888062.
 
 ## Internal Audit (26.12.2026)
 COMPASS v7 internal audit (10 questions; by analogy with BLUE_FLAX review) is complete.
@@ -99,3 +97,7 @@ COMPASS v7 internal audit (10 questions; by analogy with BLUE_FLAX review) is co
 - Three attempts (01–03): `PHASE_EVENTS/BENCHMARKS/0{1,2,3}_modified_*.txt`
 - Final numbers (03): 8/8, AUROC 0.8281, AUPRC 0.8471; 100/100, AUROC 0.9991, AUPRC 0.9991.
 - Status: CLOSED (26.12.2026).
+
+## Unified Guard
+The v7 Anti-Stagnation Guardrail is integrated into **BARCHER_GUARD** (dual-circuit edge guardrail, 0.303 ms math overhead, 935.6 MB peak RAM). See [BARCHER_GUARD](https://github.com/An-drey-Kettler/BARCHER_GUARD), DOI: 10.5281/zenodo.24888062.
+
